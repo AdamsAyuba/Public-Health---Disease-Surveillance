@@ -43,6 +43,8 @@
 (define-map disease-totals (string-ascii 50) uint)
 (define-map oracle-permissions principal bool)
 
+(define-map verified-disease-totals (string-ascii 50) uint)
+
 (define-public (add-verified-reporter (reporter principal))
     (begin
         (asserts! (is-eq tx-sender CONTRACT_OWNER) ERR_UNAUTHORIZED)
@@ -176,6 +178,13 @@
         (match (map-get? disease-cases case-id)
             case-data (begin
                 (map-set disease-cases case-id (merge case-data { verified: true }))
+                (let
+                    (
+                        (disease (get disease case-data))
+                        (current-verified (default-to u0 (map-get? verified-disease-totals disease)))
+                    )
+                    (map-set verified-disease-totals disease (+ current-verified u1))
+                )
                 (ok true)
             )
             ERR_NOT_FOUND
@@ -244,4 +253,8 @@
 
 (define-read-only (get-next-alert-id)
     (var-get next-alert-id)
+)
+
+(define-read-only (get-verified-disease-total (disease (string-ascii 50)))
+    (default-to u0 (map-get? verified-disease-totals disease))
 )
