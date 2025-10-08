@@ -11,6 +11,8 @@
 (define-data-var next-alert-id uint u1)
 (define-data-var oracle-threshold uint u3)
 
+(define-data-var next-outbreak-id uint u1)
+
 (define-map verified-reporters principal bool)
 (define-map disease-cases uint {
     reporter-hash: (buff 32),
@@ -44,6 +46,8 @@
 (define-map oracle-permissions principal bool)
 
 (define-map verified-disease-totals (string-ascii 50) uint)
+
+(define-map outbreak-declarations uint { disease: (string-ascii 50), location: (string-ascii 100), declared-at: uint, declared-by: principal, active: bool })
 
 (define-public (add-verified-reporter (reporter principal))
     (begin
@@ -201,6 +205,26 @@
     )
 )
 
+(define-public (declare-outbreak (disease (string-ascii 50)) (location (string-ascii 100)))
+    (let
+        (
+            (outbreak-id (var-get next-outbreak-id))
+        )
+        (asserts! (or (is-eq tx-sender CONTRACT_OWNER) (default-to false (map-get? oracle-permissions tx-sender))) ERR_UNAUTHORIZED)
+        (asserts! (> (len disease) u0) ERR_INVALID_DATA)
+        (asserts! (> (len location) u0) ERR_INVALID_DATA)
+        (map-set outbreak-declarations outbreak-id {
+            disease: disease,
+            location: location,
+            declared-at: stacks-block-height,
+            declared-by: tx-sender,
+            active: true
+        })
+        (var-set next-outbreak-id (+ outbreak-id u1))
+        (ok outbreak-id)
+    )
+)
+
 (define-private (calculate-alert-level (case-count uint))
     (if (>= case-count u10)
         u3
@@ -257,4 +281,12 @@
 
 (define-read-only (get-verified-disease-total (disease (string-ascii 50)))
     (default-to u0 (map-get? verified-disease-totals disease))
+)
+
+(define-read-only (get-outbreak (outbreak-id uint))
+    (map-get? outbreak-declarations outbreak-id)
+)
+
+(define-read-only (get-next-outbreak-id)
+    (var-get next-outbreak-id)
 )

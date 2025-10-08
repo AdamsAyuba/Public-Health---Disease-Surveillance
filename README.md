@@ -1,4 +1,4 @@
-# 🏥 Public Health & Disease Surveillance System
+#  Public Health & Disease Surveillance System
 
 A decentralized blockchain-based system for transparent and immutable health data reporting using Stacks blockchain and Clarity smart contracts.
 
@@ -6,9 +6,10 @@ A decentralized blockchain-based system for transparent and immutable health dat
 
 This smart contract enables:
 - 📊 Anonymous but verifiable disease case reporting
-- 💉 Immutable vaccination record keeping  
+- 💉 Immutable vaccination record keeping
 - 🚨 Automated early warning systems
 - 🔍 Oracle-triggered alerts for outbreak detection
+- 🌍 Official outbreak declarations for coordinated response
 
 ## ✨ Key Features
 
@@ -29,6 +30,12 @@ This smart contract enables:
 - Oracle-based external data integration
 - Location-based outbreak detection
 - Configurable alert levels (1-3)
+
+### 🌍 Outbreak Declaration System
+- Official outbreak declarations by authorized entities
+- Structured tracking of significant public health events
+- Historical outbreak registry for analysis
+- Enhanced coordination capabilities
 
 ## 🚀 Getting Started
 
@@ -68,6 +75,13 @@ This smart contract enables:
 (contract-call? .Public-Health---Disease-Surveillance get-location-case-count "New York")
 ```
 
+### Declare an Outbreak
+```clarity
+(contract-call? .Public-Health---Disease-Surveillance declare-outbreak
+  "COVID-19"
+  "New York")
+```
+
 ## 🔧 Contract Functions
 
 ### Public Functions
@@ -76,6 +90,7 @@ This smart contract enables:
 - `verify-case` - Verify reported case (verified reporters only)
 - `oracle-trigger-warning` - External oracle alert trigger
 - `deactivate-warning` - Deactivate active warning
+- `declare-outbreak` - Declare official disease outbreak (authorized entities only)
 
 ### Admin Functions (Contract Owner Only)
 - `add-verified-reporter` - Add trusted reporter
@@ -88,6 +103,8 @@ This smart contract enables:
 - `get-early-warning` - Fetch alert details
 - `get-location-case-count` - Location statistics
 - `get-disease-total` - Disease statistics
+- `get-outbreak` - Retrieve outbreak declaration details
+- `get-next-outbreak-id` - Get next available outbreak ID
 
 ## 🛡️ Security Features
 
@@ -96,6 +113,7 @@ This smart contract enables:
 - 🚪 Oracle permission controls
 - 📈 Threshold-based alerting
 - 🔒 Immutable data storage
+- 🏛️ Authorized outbreak declarations
 
 ## 🧪 Testing
 
@@ -123,6 +141,7 @@ The contract supports integration with:
 - Government surveillance networks
 - Research institutions
 - Public health organizations
+- Outbreak management and response systems
 
 ## 🤝 Contributing
 
