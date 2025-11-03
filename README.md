@@ -36,6 +36,11 @@ This smart contract enables:
 - Structured tracking of significant public health events
 - Historical outbreak registry for analysis
 - Enhanced coordination capabilities
+### 🔗 Contact Tracing System
+- Link disease cases to potential contacts for outbreak investigation
+- Store up to 10 contact hashes per case for privacy-preserving tracing
+- Authorized access for verified reporters and contract owner
+- Supports efficient contact network analysis
 
 ## 🚀 Getting Started
 
@@ -70,8 +75,18 @@ This smart contract enables:
   u1)
 ```
 
+### Add Case Contacts
+```clarity
+(contract-call? .Public-Health---Disease-Surveillance add-case-contacts
+  u1
+  (list 0x1234... 0x5678...))
+```
 ### Check Case Count by Location
 ```clarity
+### Get Case Contacts
+```clarity
+(contract-call? .Public-Health---Disease-Surveillance get-case-contacts u1)
+```
 (contract-call? .Public-Health---Disease-Surveillance get-location-case-count "New York")
 ```
 
@@ -85,6 +100,7 @@ This smart contract enables:
 ## 🔧 Contract Functions
 
 ### Public Functions
+- `add-case-contacts` - Associate contact hashes with a disease case (authorized entities only)
 - `report-disease-case` - Submit new disease case
 - `record-vaccination` - Record vaccination event
 - `verify-case` - Verify reported case (verified reporters only)
@@ -97,6 +113,7 @@ This smart contract enables:
 - `grant-oracle-permission` - Grant oracle access
 - `update-oracle-threshold` - Modify alert threshold
 
+- `get-case-contacts` - Retrieve contact hashes associated with a case
 ### Read-Only Functions
 - `get-case` - Retrieve case details
 - `get-vaccination-record` - Get vaccination info
@@ -105,6 +122,7 @@ This smart contract enables:
 - `get-disease-total` - Disease statistics
 - `get-outbreak` - Retrieve outbreak declaration details
 - `get-next-outbreak-id` - Get next available outbreak ID
+- 🔗 Privacy-preserving contact tracing capabilities
 
 ## 🛡️ Security Features
 
@@ -133,6 +151,7 @@ clarinet check
 - No personal identifiers stored on-chain
 - Verification through cryptographic proofs
 - Compliance with health data regulations
+- Contact tracing networks for outbreak investigation
 
 ## 🌐 Integration
 

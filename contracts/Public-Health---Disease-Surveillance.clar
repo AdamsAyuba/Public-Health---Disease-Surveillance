@@ -49,6 +49,8 @@
 
 (define-map outbreak-declarations uint { disease: (string-ascii 50), location: (string-ascii 100), declared-at: uint, declared-by: principal, active: bool })
 
+(define-map case-contacts uint (list 10 (buff 32)))
+
 (define-public (add-verified-reporter (reporter principal))
     (begin
         (asserts! (is-eq tx-sender CONTRACT_OWNER) ERR_UNAUTHORIZED)
@@ -225,6 +227,15 @@
     )
 )
 
+(define-public (add-case-contacts (case-id uint) (contacts (list 10 (buff 32))))
+    (begin
+        (asserts! (or (is-eq tx-sender CONTRACT_OWNER) (default-to false (map-get? verified-reporters tx-sender))) ERR_UNAUTHORIZED)
+        (asserts! (is-some (map-get? disease-cases case-id)) ERR_NOT_FOUND)
+        (map-set case-contacts case-id contacts)
+        (ok true)
+    )
+)
+
 (define-private (calculate-alert-level (case-count uint))
     (if (>= case-count u10)
         u3
@@ -289,4 +300,8 @@
 
 (define-read-only (get-next-outbreak-id)
     (var-get next-outbreak-id)
+)
+
+(define-read-only (get-case-contacts (case-id uint))
+    (map-get? case-contacts case-id)
 )
