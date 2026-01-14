@@ -51,6 +51,8 @@
 
 (define-map case-contacts uint (list 10 (buff 32)))
 
+(define-map recalled-batches (string-ascii 50) bool)
+
 (define-public (add-verified-reporter (reporter principal))
     (begin
         (asserts! (is-eq tx-sender CONTRACT_OWNER) ERR_UNAUTHORIZED)
@@ -236,6 +238,15 @@
     )
 )
 
+(define-public (recall-vaccine-batch (batch-number (string-ascii 50)))
+    (begin
+        (asserts! (is-eq tx-sender CONTRACT_OWNER) ERR_UNAUTHORIZED)
+        (asserts! (> (len batch-number) u0) ERR_INVALID_DATA)
+        (map-set recalled-batches batch-number true)
+        (ok true)
+    )
+)
+
 (define-private (calculate-alert-level (case-count uint))
     (if (>= case-count u10)
         u3
@@ -304,4 +315,8 @@
 
 (define-read-only (get-case-contacts (case-id uint))
     (map-get? case-contacts case-id)
+)
+
+(define-read-only (is-batch-recalled (batch-number (string-ascii 50)))
+    (default-to false (map-get? recalled-batches batch-number))
 )

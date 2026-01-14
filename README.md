@@ -177,6 +177,32 @@ MIT License - see LICENSE file for details
 
 For critical health emergencies, contact local health authorities immediately. This system is for surveillance and reporting purposes only.
 
+## 🛑 Vaccine Batch Recall System
+
+Empowering health authorities with rapid vaccine safety controls. This system enables authorized entities to flag compromised vaccine batches, preventing further administration and supporting immediate recall operations. By integrating recall checks into vaccination workflows, it ensures public health protocols remain agile and responsive to emerging safety concerns.
+
+### Key Capabilities
+- 🔒 Secure batch recall by contract owner
+- 🚫 Prevent use of recalled vaccines
+- 📊 Real-time recall status verification
+- ⚡ Swift response to quality issues
+
+### Usage Examples
+
+#### Recall a Vaccine Batch
+```clarity
+(contract-call? .Public-Health---Disease-Surveillance recall-vaccine-batch "BATCH001")
+```
+
+#### Check Batch Recall Status
+```clarity
+(contract-call? .Public-Health---Disease-Surveillance is-batch-recalled "BATCH001")
+```
+
+### Contract Functions
+- `recall-vaccine-batch` - Flag a vaccine batch as recalled (contract owner only)
+- `is-batch-recalled` - Verify recall status of a vaccine batch
+
 ---
 
 Built with ❤️ for global health transparency
